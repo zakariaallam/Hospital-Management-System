@@ -1,0 +1,177 @@
+
+#include <stdio.h>
+#include <stdbool.h>
+
+struct patients {
+int id ;
+char name[20];
+char prename[20];
+int age;
+char sexe;
+char disease[20];
+};
+
+struct doctors {
+int id ;
+char name[30];
+char prename[30] ;
+char specialization[20];
+int availability;
+};
+
+struct appointment{
+int id ;
+int patient_id;
+int doctor_id;
+char date[30];
+};
+
+int indix = 0;
+void menu();
+void menu_doctor();
+void menu_patient();
+void add_patient(struct patients patient[]);
+void view_patient(struct patients array[]);
+void edit_patient(struct patients array[]);
+void delete_patient(struct patients array[]);
+
+int main(void)
+{
+    struct patients patient[100];
+    int choi ;
+do{
+menu();
+scanf("%i",&choi);
+switch(choi){
+case 1 : 
+int choi_patient;
+int array[100];
+do{
+   menu_patient(); 
+   scanf("%i",&choi_patient);
+   switch(choi_patient){
+       case 1 : add_patient(patient);
+       break;
+      case 2 : view_patient(patient);
+       break;
+       case 3 : edit_patient(patient);
+       break;
+       case 4 : delete_patient(patient);
+       break;
+       case 5 : printf(" you now in the menu global ");
+       break;
+   }
+   }
+while(choi_patient != 5);
+break;
+case 2 :
+break;
+case 3 :
+break;
+case 4 :
+break;
+case 0 :
+break;
+}
+}
+while(choi != 0);
+}
+
+void menu(){
+printf("1. patient managment\n");
+printf("2. doctor managment\n");
+printf("3. appointment scheduling\n");
+printf("4. billung\n");
+printf("0. Exit\n");
+printf("entrer votre choi : ");
+}
+
+void menu_doctor(){
+printf("------Doctor Managrmrnt----\n");
+printf("1. add doctor\n");
+printf("2. view doctor\n");
+printf("3. edit\n");
+printf("4. delete\n");
+printf("5. back to main menu \n");
+printf("entrer votre choi : ");
+}
+
+void menu_patient(){
+printf("------Patient Managrmrnt----\n");
+printf("1. add Patient \n");
+printf("2. view Patient \n");
+printf("3. edit\n");
+printf("4. delete\n");
+printf("5. back to main menu \n");
+printf("entrer votre choi : ");
+}
+
+void add_patient(struct patients patient[]){
+  printf("entrer le Id de patient : ");
+  scanf("%i",&patient[indix].id);
+  printf("entrer le name de patient : ");
+  scanf("%s",&patient[indix].name);
+  printf("entrer le prename de patient : ");
+  scanf("%s",&patient[indix].prename);
+  printf("entrer le age de patient : ");
+  scanf("%i",&patient[indix].age);
+  printf("entrer le sexe de patient : ");
+  scanf("%s",&patient[indix].sexe);
+  printf("entrer le disease de patient : ");
+  scanf("%s",&patient[indix].disease);
+  indix++;
+}
+void view_patient(struct patients array[]){
+    if(indix == 0){
+        printf(" you have 0 patient \n");
+    }
+    for(int i=0;i<indix;i++){
+        printf("--------patient nomber %d ---------\n",i+1);
+        printf("name : %s\n",array[i].name);
+        printf("prename : %s\n",array[i].prename);
+        printf("age : %i\n",array[i].age);
+        printf("sexe : %c\n",array[i].sexe);
+        printf("disease : %s\n",array[i].disease);
+    }
+    
+}
+void edit_patient(struct patients array[]){
+    int id_edit, exiit = false;
+    printf("entrer le id pour modifier : ");
+    scanf("%i",&id_edit);
+    for(int i=0;i<indix;i++){
+        if(array[i].id == id_edit){
+            printf("entrer le  nouvile name de patient : ");
+            scanf("%s",&array[i].name);
+            printf("entrer le nouvile prename de patient : ");
+            scanf("%s",&array[i].prename);
+            printf("entrer le nouvile age de patient : ");
+            scanf("%i",&array[i].age);
+            printf("entrer le nouvile sexe de patient : ");
+            scanf("%s",&array[i].sexe);
+            printf("entrer le nouvile disease de patient : ");
+            scanf("%s",&array[i].disease); 
+            printf("----- le modification est complite ------\n");
+        exiit = true;
+        }
+    }
+    if(!exiit){
+        printf("le id is undefined please enter id correcte \n"); 
+    }
+}
+void delete_patient(struct patients array[]){
+    int id_delete, exiit = false;
+    printf("entrer le id pour delete : ");
+    scanf("%i",&id_delete);
+    for(int i=0;i<indix;i++){
+        if(array[i].id == id_delete){
+            array[i] = array[i+1];
+            printf("----- le delete est complite ------\n");
+            exiit = true;
+        }
+    }
+    if(!exiit){
+        printf("le id is undefined please enter id correcte \n"); 
+    }
+    indix--;
+}
